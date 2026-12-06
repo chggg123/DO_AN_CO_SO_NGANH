@@ -1,4 +1,3 @@
-
 using System.IO;
 using Microsoft.Extensions.FileProviders;
 var builder = WebApplication.CreateBuilder(args);
@@ -41,6 +40,6 @@ else
     {
         throw new InvalidOperationException("Biến PORT không hợp lệ.");
     }
-    // Lắng nghe cổng do Vercel cấp trong môi trường container
+    // Vercel cấp trong môi trường container
     app.Run("http://0.0.0.0:" + soCong);
 }
