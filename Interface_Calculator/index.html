@@ -31,8 +31,8 @@
         </div>
         <!-- Bàn phím máy tính -->
         <div class="keypad">
-            <button class="key function" data-action="AC">Xóa hết</button>
-            <button class="key function" data-action="DEL">Xóa ký tự</button>
+            <button class="key function" data-action="AC">AC</button>
+            <button class="key function" data-action="DEL">Delete</button>
             <button class="key function" data-value="(">(</button>
             <button class="key function" data-value=")">)</button>
             <button class="key" data-value="7">7</button>
@@ -51,8 +51,8 @@
             <button class="key" data-value=".">.</button>
             <button class="key operator" data-value="^">xʸ</button>
             <button class="key operator" data-value="+">+</button>
-            <button class="key function" data-action="UNDO">Hoàn tác</button>
-            <button class="key function" data-action="ANS">Đáp số</button>
+            <button class="key function" data-action="UNDO">Undo</button>
+            <button class="key function" data-action="ANS">ANS</button>
             <button class="key function" data-value="sqrt(">√</button>
             <!-- Mã JavaScript dùng ID này để khóa nút khi đang tính -->
             <button id="calculateBtn" class="key equal" data-action="CALCULATE">=</button>
@@ -71,7 +71,7 @@
                 <strong id="postfixResult">---</strong>
             </div>
             <div>
-                <p>Giá trị kết quả</p>
+                <p>Kết quả</p>
                 <strong id="finalResult" class="answer">---</strong>
             </div>
         </div>
@@ -89,7 +89,7 @@
     <!-- Cây nhị phân -->
     <section class="card">
         <h3>Cây nhị phân biểu thức</h3>
-        <p class="hint">Nút là phép toán, lá là toán hạng.</p>
+        <p class="hint">Node là phép toán, leaf là toán hạng.</p>
         <div id="treeContainer" class="tree-container">
             <p class="empty">Chưa có cây biểu thức.</p>
         </div>
@@ -111,7 +111,7 @@
                 </thead>
                 <tbody id="stepTableBody">
                     <tr>
-                        <td colspan="5">Nhập biểu thức để bắt đầu mô phỏng.</td>
+                        <td colspan="5">Nhập biểu thức để mô phỏng ngăn xếp.</td>
                     </tr>
                 </tbody>
             </table>
@@ -119,7 +119,6 @@
     </section>
 </main>
 <footer>
-    Máy tính Đại số · Cấu trúc dữ liệu và giải thuật
 </footer>
 <script src="app.js"></script>
 </body>
