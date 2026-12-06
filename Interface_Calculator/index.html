@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Máy tính Đại số</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <div class="container header">
+        <h2>Vận dụng phương pháp lập trình hướng đối tượng xây dựng cấu trúc ngăn xếp (Stack) áp dụng tính giá trị biểu thức đại số.</h2>
+    </div>
+</header>
+<main class="container">
+    <section class="calculator">
+        <div class="calc-title">
+            <div>
+                <h3>Máy tính</h3>
+            </div>
+        </div>
+        <!-- Màn hình máy tính -->
+        <div class="screen">
+            <div class="screen-label">BIỂU THỨC</div>
+            <input id="expression" type="text"
+                   placeholder="Nhập biểu thức..."
+                   autocomplete="off">
+            <div class="screen-label answer-label">KẾT QUẢ</div>
+            <div id="screenResult">0</div>
+        </div>
+        <!-- Bàn phím máy tính -->
+        <div class="keypad">
+            <button class="key function" data-action="AC">Xóa hết</button>
+            <button class="key function" data-action="DEL">Xóa ký tự</button>
+            <button class="key function" data-value="(">(</button>
+            <button class="key function" data-value=")">)</button>
+            <button class="key" data-value="7">7</button>
+            <button class="key" data-value="8">8</button>
+            <button class="key" data-value="9">9</button>
+            <button class="key operator" data-value="/">÷</button>
+            <button class="key" data-value="4">4</button>
+            <button class="key" data-value="5">5</button>
+            <button class="key" data-value="6">6</button>
+            <button class="key operator" data-value="*">×</button>
+            <button class="key" data-value="1">1</button>
+            <button class="key" data-value="2">2</button>
+            <button class="key" data-value="3">3</button>
+            <button class="key operator" data-value="-">−</button>
+            <button class="key" data-value="0">0</button>
+            <button class="key" data-value=".">.</button>
+            <button class="key operator" data-value="^">xʸ</button>
+            <button class="key operator" data-value="+">+</button>
+            <button class="key function" data-action="UNDO">Hoàn tác</button>
+            <button class="key function" data-action="ANS">Đáp số</button>
+            <button class="key function" data-value="sqrt(">√</button>
+            <!-- Mã JavaScript dùng ID này để khóa nút khi đang tính -->
+            <button id="calculateBtn" class="key equal" data-action="CALCULATE">=</button>
+        </div>
+    </section>
+    <!-- Kết quả -->
+    <section class="card">
+        <h3>Kết quả tính toán</h3>
+        <div class="result-grid">
+            <div>
+                <p>Biểu thức trung tố</p>
+                <strong id="infixResult">---</strong>
+            </div>
+            <div>
+                <p>Biểu thức hậu tố</p>
+                <strong id="postfixResult">---</strong>
+            </div>
+            <div>
+                <p>Giá trị kết quả</p>
+                <strong id="finalResult" class="answer">---</strong>
+            </div>
+        </div>
+    </section>
+    <!-- Lịch sử -->
+    <section class="card">
+        <div class="section-title">
+            <h3>Lịch sử tính toán</h3>
+            <button id="clearHistory" class="small-btn">Xóa lịch sử</button>
+        </div>
+        <div id="historyList">
+            <p class="empty">Chưa có lịch sử tính toán.</p>
+        </div>
+    </section>
+    <!-- Cây nhị phân -->
+    <section class="card">
+        <h3>Cây nhị phân biểu thức</h3>
+        <p class="hint">Nút là phép toán, lá là toán hạng.</p>
+        <div id="treeContainer" class="tree-container">
+            <p class="empty">Chưa có cây biểu thức.</p>
+        </div>
+    </section>
+    <!-- Mô phỏng ngăn xếp -->
+    <section class="card">
+        <h3>Mô phỏng thuật toán ngăn xếp</h3>
+        <div class="simulation-table-wrapper">
+            <!-- Bảng hiển thị trạng thái ngăn xếp và đầu ra theo từng bước -->
+            <table class="simulation-table">
+                <thead>
+                    <tr>
+                        <th scope="col">STT</th>
+                        <th scope="col">Giai đoạn</th>
+                        <th scope="col">Mô tả</th>
+                        <th scope="col">Ngăn xếp</th>
+                        <th scope="col">Đầu ra</th>
+                    </tr>
+                </thead>
+                <tbody id="stepTableBody">
+                    <tr>
+                        <td colspan="5">Nhập biểu thức để bắt đầu mô phỏng.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<footer>
+    Máy tính Đại số · Cấu trúc dữ liệu và giải thuật
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
