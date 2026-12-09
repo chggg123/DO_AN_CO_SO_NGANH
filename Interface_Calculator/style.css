@@ -85,10 +85,11 @@ header {
 /* Bàn phím */
 .keypad {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 9px;
 }
 .key {
+    grid-column: span 3;
     height: 49px;
     border: 1px solid #e2e8f0;
     border-radius: 7px;
@@ -97,6 +98,10 @@ header {
     font-size: 17px;
     font-weight: bold;
     cursor: pointer;
+}
+.key-wide {
+    grid-column: span 4;
+    height: 53px;
 }
 .key:hover {
     background: #e2e8f0;
@@ -301,5 +306,8 @@ footer {
     }
     .key {
         height: 45px;
+    }
+    .key-wide {
+        height: 49px;
     }
 }
