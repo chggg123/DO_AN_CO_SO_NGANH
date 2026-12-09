@@ -1,14 +1,33 @@
-
 using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using DACSN_Stack.Models;
-
 namespace DACSN_Stack.Services
 {
     public class ExpressionConverter
     {
+        private enum TokenType
+        {
+            Number,
+            LeftParenthesis,
+            RightParenthesis,
+            Operator
+        }
+
+        // Gói giá trị và loại từ tố để bộ chuyển đổi nhận diện số, ngoặc,
+        // toán tử trực tiếp thay vì phải phân tích lại chuỗi.
+        private readonly struct ExpressionToken
+        {
+            public string Value { get; }
+            public TokenType Type { get; }
+            public ExpressionToken(string value, TokenType type)
+            {
+                Value = value;
+                Type = type;
+            }
+        }
+
         // Kiểm tra một ký tự có phải toán tử hay không
         private bool LaToanTu(char kyTu)
         {
@@ -45,9 +64,9 @@ namespace DACSN_Stack.Services
                    toanTu == "u-";
         }
         // Tách biểu thức thành các từ tố
-        private List<string> TachTuTo(string bieuThuc)
+        private List<ExpressionToken> TachTuTo(string bieuThuc)
         {
-            List<string> ketQua = new List<string>();
+            List<ExpressionToken> ketQua = new List<ExpressionToken>();
             int i = 0;
             string truocDo = "";
             while (i < bieuThuc.Length)
@@ -87,14 +106,16 @@ namespace DACSN_Stack.Services
                     {
                         throw new Exception("Số không hợp lệ!");
                     }
-                    ketQua.Add(so);
+                    ketQua.Add(new ExpressionToken(so, TokenType.Number));
                     truocDo = "so";
                     continue;
                 }
                 // Xử lý dấu ngoặc mở
                 if (kyTu == '(')
                 {
-                    ketQua.Add("(");
+                    ketQua.Add(new ExpressionToken(
+                        "(", TokenType.LeftParenthesis
+                    ));
                     truocDo = "(";
                     i++;
                     continue;
@@ -102,7 +123,9 @@ namespace DACSN_Stack.Services
                 // Xử lý dấu ngoặc đóng
                 if (kyTu == ')')
                 {
-                    ketQua.Add(")");
+                    ketQua.Add(new ExpressionToken(
+                        ")", TokenType.RightParenthesis
+                    ));
                     truocDo = ")";
                     i++;
                     continue;
@@ -125,7 +148,9 @@ namespace DACSN_Stack.Services
                     {
                         throw new Exception("Biểu thức không hợp lệ!");
                     }
-                    ketQua.Add(toanTu);
+                    ketQua.Add(new ExpressionToken(
+                        toanTu, TokenType.Operator
+                    ));
                     truocDo = toanTu;
                     i++;
                     continue;
@@ -151,28 +176,25 @@ namespace DACSN_Stack.Services
             string bieuThuc,
             List<SimulationStep> cacBuoc)
         {
-            List<string> danhSachTuTo = TachTuTo(bieuThuc);
+            List<ExpressionToken> danhSachTuTo = TachTuTo(bieuThuc);
             Stack<string> nganXep = new Stack<string>();
             List<string> dauRa = new List<string>();
             int dem = 1;
-            foreach (string tuTo in danhSachTuTo)
+            foreach (ExpressionToken token in danhSachTuTo)
             {
+                string tuTo = token.Value;
                 // Nếu là số thì đưa thẳng vào đầu ra
-                if (double.TryParse(
-                    tuTo,
-                    NumberStyles.AllowDecimalPoint,
-                    CultureInfo.InvariantCulture,
-                    out _))
+                if (token.Type == TokenType.Number)
                 {
                     dauRa.Add(tuTo);
                 }
                 // Nếu là dấu ngoặc mở thì đưa vào ngăn xếp
-                else if (tuTo == "(")
+                else if (token.Type == TokenType.LeftParenthesis)
                 {
                     nganXep.Push(tuTo);
                 }
                 // Nếu là dấu ngoặc đóng thì lấy toán tử ra
-                else if (tuTo == ")")
+                else if (token.Type == TokenType.RightParenthesis)
                 {
                     while (!nganXep.IsEmpty() &&
                            nganXep.Peek() != "(")
@@ -256,13 +278,11 @@ namespace DACSN_Stack.Services
                 {
                     if (nganXep.Count() < 2)
                         throw new Exception("Biểu thức không hợp lệ!");
-
                     nganXep.Pop();
                     nganXep.Pop();
                     nganXep.Push(1);
                 }
             }
-
             if (nganXep.Count() != 1)
                 throw new Exception("Biểu thức không hợp lệ!");
         }
